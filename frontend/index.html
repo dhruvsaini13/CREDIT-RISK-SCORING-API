@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Credit Risk Scoring</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Credit Risk Scoring</h1>
+      <p>Enter applicant details to get a credit risk score and risk band.</p>
+      <span id="apiStatus" class="status">Checking API…</span>
+    </header>
+
+    <form id="scoreForm" class="card">
+      <div class="grid">
+        <label>Gender
+          <select name="gender" required>
+            <option value="F">Female</option>
+            <option value="M">Male</option>
+          </select>
+        </label>
+        <label>Age
+          <input type="number" name="age" min="18" max="80" value="35" required />
+        </label>
+        <label>Annual income
+          <input type="number" name="annual_income" min="1" step="1000" value="200000" required />
+        </label>
+        <label>Years employed
+          <input type="number" name="years_employed" min="0" max="60" step="0.5" value="5" required />
+        </label>
+        <label>Children
+          <input type="number" name="children" min="0" max="20" value="0" required />
+        </label>
+        <label>Family members
+          <input type="number" name="family_members" min="1" max="25" value="2" required />
+        </label>
+
+        <label>Income type
+          <select name="income_type" required>
+            <option>Working</option>
+            <option>Commercial associate</option>
+            <option>State servant</option>
+            <option>Pensioner</option>
+            <option>Student</option>
+          </select>
+        </label>
+        <label>Education
+          <select name="education" required>
+            <option>Secondary / secondary special</option>
+            <option>Higher education</option>
+            <option>Incomplete higher</option>
+            <option>Lower secondary</option>
+            <option>Academic degree</option>
+          </select>
+        </label>
+        <label>Family status
+          <select name="family_status" required>
+            <option>Married</option>
+            <option>Single / not married</option>
+            <option>Civil marriage</option>
+            <option>Separated</option>
+            <option>Widow</option>
+          </select>
+        </label>
+        <label>Housing type
+          <select name="housing_type" required>
+            <option>House / apartment</option>
+            <option>With parents</option>
+            <option>Municipal apartment</option>
+            <option>Rented apartment</option>
+            <option>Office apartment</option>
+            <option>Co-op apartment</option>
+          </select>
+        </label>
+        <label>Occupation
+          <select name="occupation">
+            <option value="">Unknown / not specified</option>
+            <option>Accountants</option>
+            <option>Cleaning staff</option>
+            <option>Cooking staff</option>
+            <option>Core staff</option>
+            <option>Drivers</option>
+            <option>HR staff</option>
+            <option>High skill tech staff</option>
+            <option>IT staff</option>
+            <option>Laborers</option>
+            <option>Low-skill Laborers</option>
+            <option>Managers</option>
+            <option>Medicine staff</option>
+            <option>Private service staff</option>
+            <option>Realty agents</option>
+            <option>Sales staff</option>
+            <option>Secretaries</option>
+            <option>Security staff</option>
+            <option>Waiters/barmen staff</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" name="owns_car" /> Owns a car</label>
+        <label><input type="checkbox" name="owns_realty" /> Owns property</label>
+        <label><input type="checkbox" name="has_work_phone" /> Has work phone</label>
+        <label><input type="checkbox" name="has_phone" /> Has phone</label>
+        <label><input type="checkbox" name="has_email" /> Has email</label>
+      </div>
+
+      <button type="submit" id="submitBtn">Calculate risk</button>
+    </form>
+
+    <section id="result" class="card hidden" aria-live="polite">
+      <h2>Result</h2>
+      <div id="badge" class="badge"></div>
+      <div class="meter"><div id="meterFill" class="meter-fill"></div></div>
+      <p id="probability"></p>
+      <p id="message"></p>
+    </section>
+
+    <p id="error" class="error hidden"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

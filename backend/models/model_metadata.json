@@ -1,0 +1,63 @@
+{
+  "model": "RandomForestClassifier (inside sklearn Pipeline)",
+  "n_training_rows": 29165,
+  "risk_thresholds": {
+    "medium": 0.378297856776376,
+    "high": 0.4703495426284314
+  },
+  "metrics": {
+    "roc_auc": 0.6763,
+    "pr_auc": 0.0891,
+    "precision_at_medium_threshold": 0.0445,
+    "recall_at_medium_threshold": 0.5285,
+    "base_default_rate": 0.0169
+  },
+  "confusion_matrix_medium_threshold": {
+    "tn": 5774,
+    "fp": 1395,
+    "fn": 58,
+    "tp": 65
+  },
+  "top_features": [
+    {
+      "feature": "EMPLOYMENT_YEARS",
+      "importance": 0.1356
+    },
+    {
+      "feature": "AGE",
+      "importance": 0.1209
+    },
+    {
+      "feature": "INCOME_PER_FAMILY_MEMBER",
+      "importance": 0.1139
+    },
+    {
+      "feature": "OCCUPATION_TYPE",
+      "importance": 0.1101
+    },
+    {
+      "feature": "AMT_INCOME_TOTAL",
+      "importance": 0.1076
+    },
+    {
+      "feature": "NAME_FAMILY_STATUS",
+      "importance": 0.054
+    },
+    {
+      "feature": "NAME_INCOME_TYPE",
+      "importance": 0.053
+    },
+    {
+      "feature": "NAME_EDUCATION_TYPE",
+      "importance": 0.0445
+    },
+    {
+      "feature": "FLAG_OWN_CAR",
+      "importance": 0.0374
+    },
+    {
+      "feature": "FLAG_OWN_REALTY",
+      "importance": 0.0363
+    }
+  ]
+}
